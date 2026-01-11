@@ -1,11 +1,13 @@
 package pkg
 
 import (
-	"fiber-di-server-template/internal/pkg/config"
-	"fiber-di-server-template/internal/pkg/database"
-	"fiber-di-server-template/internal/pkg/logger"
-	"fiber-di-server-template/internal/pkg/middleware"
-	"fiber-di-server-template/internal/pkg/server"
+	"nabi-catalog/internal/pkg/config"
+	"nabi-catalog/internal/pkg/database"
+	"nabi-catalog/internal/pkg/jwt"
+	"nabi-catalog/internal/pkg/logger"
+	"nabi-catalog/internal/pkg/middleware"
+	"nabi-catalog/internal/pkg/server"
+
 	"go.uber.org/fx"
 	"go.uber.org/fx/fxevent"
 	"go.uber.org/zap"
@@ -21,6 +23,7 @@ var Module = fx.Options(
 		return &fxevent.ZapLogger{Logger: log.Named("fx")}
 	}),
 	database.Module,
+	jwt.Module,
 	server.Module,
 	middleware.Module,
 )

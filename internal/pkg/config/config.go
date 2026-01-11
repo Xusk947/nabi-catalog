@@ -2,10 +2,11 @@ package config
 
 import (
 	"context"
+	"sync"
+
 	"github.com/joho/godotenv"
 	"github.com/sethvargo/go-envconfig"
 	"go.uber.org/fx"
-	"sync"
 )
 
 type Config struct {
@@ -25,7 +26,8 @@ type DatabaseConfig struct {
 }
 
 type Auth struct {
-	JWTSecret string `env:"JWT_SECRET,default=secret"`
+	JWTSecret       string `env:"JWT_SECRET,default=secret"`
+	AuthGRPCAddress string `env:"AUTH_GRPC_ADDRESS,default=localhost:50051"`
 }
 
 type S3 struct {

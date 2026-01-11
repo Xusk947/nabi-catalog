@@ -1,10 +1,11 @@
 package server
 
 import (
-	"fiber-di-server-template/internal/server/example"
+	"nabi-catalog/internal/server/catalog"
+
 	"go.uber.org/fx"
 )
 
 var Module = fx.Options(
-	example.Module,
+	catalog.Module,
 )

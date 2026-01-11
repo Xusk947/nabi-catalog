@@ -1,0 +1,486 @@
+basePath: /
+definitions:
+  catalog.CreateImageRequest:
+    properties:
+      alt:
+        example: iPhone 15 Pro Black
+        type: string
+      position:
+        example: 1
+        type: integer
+      src:
+        example: https://example.com/image.jpg
+        type: string
+      variant_index:
+        description: VariantIndex is an optional index in the Variants array to link
+          this image to a specific new variant
+        example: 0
+        minimum: 0
+        type: integer
+    required:
+    - src
+    type: object
+  catalog.CreateOptionRequest:
+    properties:
+      name:
+        example: Color
+        type: string
+      position:
+        example: 1
+        type: integer
+      values:
+        example:
+        - Black
+        - White
+        - Blue
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - name
+    - values
+    type: object
+  catalog.CreateProductRequest:
+    properties:
+      description:
+        example: The latest iPhone
+        type: string
+      images:
+        items:
+          $ref: '#/definitions/catalog.CreateImageRequest'
+        type: array
+      options:
+        items:
+          $ref: '#/definitions/catalog.CreateOptionRequest'
+        type: array
+      shop_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      status:
+        enum:
+        - draft
+        - active
+        - archived
+        example: active
+        type: string
+      title:
+        example: iPhone 15 Pro
+        type: string
+      variants:
+        items:
+          $ref: '#/definitions/catalog.CreateVariantRequest'
+        type: array
+    required:
+    - shop_id
+    - status
+    - title
+    type: object
+  catalog.CreateVariantRequest:
+    properties:
+      barcode:
+        example: "194253702432"
+        type: string
+      compare_at_price:
+        example: 1099.99
+        minimum: 0
+        type: number
+      cost_price:
+        example: 600
+        minimum: 0
+        type: number
+      inventory_quantity:
+        example: 50
+        minimum: 0
+        type: integer
+      is_taxable:
+        example: true
+        type: boolean
+      option_matches:
+        description: Maps option name to value
+        items:
+          $ref: '#/definitions/catalog.OptionMatch'
+        type: array
+      position:
+        example: 1
+        type: integer
+      price:
+        example: 999.99
+        minimum: 0
+        type: number
+      requires_shipping:
+        example: true
+        type: boolean
+      sku:
+        example: IPH15P-BLK-256
+        type: string
+      title:
+        example: iPhone 15 Pro - Black - 256GB
+        type: string
+      weight:
+        example: 0.187
+        minimum: 0
+        type: number
+      weight_unit:
+        example: kg
+        type: string
+    required:
+    - title
+    type: object
+  catalog.ImageResponse:
+    properties:
+      alt:
+        type: string
+      id:
+        type: string
+      position:
+        type: integer
+      src:
+        type: string
+      variant_id:
+        type: string
+    type: object
+  catalog.OptionMatch:
+    properties:
+      option_name:
+        example: Color
+        type: string
+      value:
+        example: Black
+        type: string
+    required:
+    - option_name
+    - value
+    type: object
+  catalog.OptionResponse:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      position:
+        type: integer
+      values:
+        items:
+          $ref: '#/definitions/catalog.ValueResponse'
+        type: array
+    type: object
+  catalog.ProductResponse:
+    properties:
+      created_at:
+        example: "2024-01-09T12:00:00Z"
+        type: string
+      description:
+        example: The latest iPhone
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      images:
+        items:
+          $ref: '#/definitions/catalog.ImageResponse'
+        type: array
+      options:
+        items:
+          $ref: '#/definitions/catalog.OptionResponse'
+        type: array
+      shop_id:
+        example: 550e8400-e29b-41d4-a716-446655440001
+        type: string
+      status:
+        example: active
+        type: string
+      title:
+        example: iPhone 15 Pro
+        type: string
+      updated_at:
+        example: "2024-01-09T12:00:00Z"
+        type: string
+      user_id:
+        example: 550e8400-e29b-41d4-a716-446655440002
+        type: string
+      variants:
+        items:
+          $ref: '#/definitions/catalog.VariantResponse'
+        type: array
+    type: object
+  catalog.UpdateProductRequest:
+    properties:
+      description:
+        example: The updated description
+        type: string
+      status:
+        enum:
+        - draft
+        - active
+        - archived
+        example: active
+        type: string
+      title:
+        example: iPhone 15 Pro Max
+        type: string
+    type: object
+  catalog.ValueResponse:
+    properties:
+      id:
+        type: string
+      position:
+        type: integer
+      value:
+        type: string
+    type: object
+  catalog.VariantOptionResponse:
+    properties:
+      option_id:
+        type: string
+      option_name:
+        type: string
+      value:
+        type: string
+      value_id:
+        type: string
+    type: object
+  catalog.VariantResponse:
+    properties:
+      barcode:
+        type: string
+      compare_at_price:
+        type: number
+      cost_price:
+        type: number
+      id:
+        type: string
+      inventory_quantity:
+        type: integer
+      is_taxable:
+        type: boolean
+      option_values:
+        items:
+          $ref: '#/definitions/catalog.VariantOptionResponse'
+        type: array
+      position:
+        type: integer
+      price:
+        type: number
+      requires_shipping:
+        type: boolean
+      sku:
+        type: string
+      title:
+        type: string
+      weight:
+        type: number
+      weight_unit:
+        type: string
+    type: object
+host: localhost:8002
+info:
+  contact: {}
+  description: Catalog service handles product management, including categories, products,
+    and variants.
+  title: Nabi Catalog API
+  version: latest
+paths:
+  /catalog:
+    get:
+      description: List products with pagination for a specific shop
+      parameters:
+      - description: Shop ID (UUID)
+        in: query
+        name: shop_id
+        required: true
+        type: string
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Items per page (default 20)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List products for a shop
+      tags:
+      - catalog
+    post:
+      consumes:
+      - application/json
+      description: Create a new product with options, variants, and images
+      parameters:
+      - description: Product creation request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/catalog.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/catalog.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a new product
+      tags:
+      - catalog
+  /catalog/{id}:
+    delete:
+      description: Delete an existing product by its ID
+      parameters:
+      - description: Product ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete product
+      tags:
+      - catalog
+    get:
+      description: Get details of a specific product by its ID
+      parameters:
+      - description: Product ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get product by ID
+      tags:
+      - catalog
+    put:
+      consumes:
+      - application/json
+      description: Update details of an existing product
+      parameters:
+      - description: Product ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Product update request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/catalog.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update product
+      tags:
+      - catalog
+  /catalog/health:
+    get:
+      description: Get health status of the catalog service
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get service health
+      tags:
+      - catalog
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

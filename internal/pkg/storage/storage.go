@@ -3,7 +3,7 @@ package storage
 import (
 	"context"
 	"errors"
-	"fiber-di-server-template/internal/pkg/config"
+	"nabi-catalog/internal/pkg/config"
 	"net/http"
 	"net/url"
 

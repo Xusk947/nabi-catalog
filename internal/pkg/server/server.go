@@ -2,7 +2,7 @@ package server
 
 import (
 	"context"
-	"fiber-di-server-template/internal/pkg/config"
+	"nabi-catalog/internal/pkg/config"
 	"fmt"
 
 	"github.com/gofiber/fiber/v2"
